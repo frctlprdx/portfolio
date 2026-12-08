@@ -1,48 +1,67 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { projects } from "../data/projects";
+import { Link } from "react-router-dom";
+import { projects, slugify } from "../data/projects";
 
 const categories = Object.keys(projects);
 const pad = (n) => String(n).padStart(2, "0");
 
-const Project = ({ project, number, category, flip }) => (
-  <article className="grid gap-6 border-t border-line py-10 md:grid-cols-12 md:gap-8 md:py-16">
-    <div
-      className={`group overflow-hidden rounded border border-line bg-line/40 md:col-span-7 ${
-        flip ? "md:col-start-6 md:order-2" : ""
-      }`}
-    >
-      <img
-        src={project.image}
-        alt={project.title}
-        loading="lazy"
-        decoding="async"
-        className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-      />
-    </div>
+const Project = ({ project, number, category, flip }) => {
+  const hasDetails = Boolean(project.details?.length || project.tech?.length);
 
-    <div className={`flex min-w-0 flex-col md:col-span-4 ${flip ? "md:col-start-1 md:order-1" : "md:col-start-9"}`}>
-      <p className="label">
-        {number} — {category}
-      </p>
-      <h3 className="mt-4 font-display text-4xl leading-none md:text-5xl">{project.title}</h3>
-      <p className="mt-5 leading-relaxed text-ink/90">{project.description}</p>
-      <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm md:mt-auto md:pt-8">
-        {project.buttons.map((button) => (
-          <li key={button.text}>
-            <a href={button.link.trim()} target="_blank" rel="noopener noreferrer" className="link-line">
-              {button.text} ↗
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </article>
-);
+  return (
+    <article className="grid gap-6 border-t border-line py-10 md:grid-cols-12 md:gap-8 md:py-16">
+      <div
+        className={`group overflow-hidden rounded border border-line bg-line/40 md:col-span-7 ${
+          flip ? "md:col-start-6 md:order-2" : ""
+        }`}
+      >
+        <img
+          src={project.image}
+          alt={project.title}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      </div>
+
+      <div className={`flex min-w-0 flex-col md:col-span-4 ${flip ? "md:col-start-1 md:order-1" : "md:col-start-9"}`}>
+        <p className="label">
+          {number} — {category}
+        </p>
+        <h3 className="mt-4 font-display text-4xl leading-none md:text-5xl">{project.title}</h3>
+        <p className="mt-5 leading-relaxed text-ink/90">{project.description}</p>
+        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm md:mt-auto md:pt-8">
+          {hasDetails && (
+            <li>
+              <Link to={`/work/${slugify(project.title)}`} className="link-line">
+                View Details →
+              </Link>
+            </li>
+          )}
+          {project.buttons.map((button) => (
+            <li key={button.text}>
+              <a href={button.link.trim()} target="_blank" rel="noopener noreferrer" className="link-line">
+                {button.text} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+};
 
 // Tiga kartu kategori; klik untuk menampilkan proyek di kategori itu saja.
 const WorkSection = () => {
-  const [active, setActive] = useState(categories[0]);
+  const [active, setActive] = useState(() => {
+    const saved = sessionStorage.getItem("work-category");
+    return categories.includes(saved) ? saved : categories[0];
+  });
+  const selectCategory = (category) => {
+    setActive(category);
+    sessionStorage.setItem("work-category", category);
+  };
 
   return (
     <>
@@ -57,7 +76,7 @@ const WorkSection = () => {
               type="button"
               aria-pressed={isActive}
               aria-controls="work-panel"
-              onClick={() => setActive(category)}
+              onClick={() => selectCategory(category)}
               className={`flex min-h-[140px] flex-col justify-between rounded border p-5 text-left transition-colors duration-300 md:min-h-[220px] md:p-6 ${
                 isActive ? "border-ink bg-ink text-paper" : "border-line hover:border-ink"
               }`}

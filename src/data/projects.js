@@ -1,4 +1,6 @@
 // Data proyek. Untuk menambah proyek, tambahkan objek baru di kategori yang sesuai.
+// Opsional: isi `tech` (daftar teknologi) dan `details` ([{ heading, body }]) agar proyek
+// mendapat tombol "View Details" yang membuka halaman rincian sendiri (/work/<slug>).
 import anpr from "../assets/img/anpr.png";
 import jurnal from "../assets/img/jurnal.png";
 import textclass from "../assets/img/fraud.png";
@@ -7,13 +9,87 @@ import hris from "../assets/img/hris.png";
 import gosmile from "../assets/img/gosmile.png";
 import catchquiz from "../assets/img/catch.png";
 import warungajib from "../assets/img/warungajib.png";
+import suar from "../assets/img/suar.jpeg";
+import saras from "../assets/img/saras.jpg"
 
 export const projects = {
   "Mobile App": [
     {
+      title: "SUAR",
+      description:
+        "An iOS application designed to help blind theater actors manage and revise their scripts using Apple VoiceOver.",
+      image: suar,
+      buttons: [],
+      tech: ["Xcode", "Swift", "VoiceOver"],
+      details: [
+        {
+          heading: "Things I Created",
+          body: "An iOS application designed to help blind theater actors manage and revise their scripts using Apple VoiceOver. The goal was to reduce friction and make their practice process more accessible and independent.",
+        },
+        {
+          heading: "How I Think",
+          body: "I approached the project through research and iterative brainstorming. Initially, our research did not immediately reveal a clear problem to solve. However, through continuous discussions and iterations, we realized that improving the overall user experience was just as important as addressing individual pain points.",
+        },
+        {
+          heading: "Technical Craft",
+          body: "The application was designed around accessibility and voice-based interactions, using Apple VoiceOver to help actors navigate and manage their scripts.",
+        },
+        {
+          heading: "My Impact",
+          body: "SUAR helped make script management and practice more convenient by centralizing scripts in one application and enabling actors to interact with their scripts through voice-based accessibility features.",
+        },
+        {
+          heading: "What Others Say",
+          body: "Feedback highlighted the usefulness of the application and its potential to be adapted beyond theater, opening possibilities for other fields that could benefit from similar accessibility solutions.",
+        },
+        {
+          heading: "How I Work With Others",
+          body: "I believe meaningful products are built through collaboration. Throughout this project, I encouraged every team member to contribute ideas and participate in decisions. I wanted our progress to reflect collective agreement rather than depending on a single decision-maker.",
+        },
+        {
+          heading: "Achievements & Learnings",
+          body: "One of my biggest achievements was contributing to a solution that could make theater practice easier and more accessible. More importantly, this project taught me that meaningful innovation does not always come from solving an obvious problem, but sometimes from discovering opportunities to improve people's experiences.",
+        },
+      ],
+    },
+    {
+      title: "Saras",
+      description:
+        "An iOS application designed to help blind theater actors manage and revise their scripts using Apple VoiceOver.",
+      image: saras,
+      buttons: [],
+      tech: ["Xcode", "Swift", "HealthKit", "CoreML", "WidgetKit"],
+      details: [
+        {
+          heading: "Things I Created",
+          body: "SARAS is a pregnancy companion app designed to help expectant mothers monitor their health, receive notifications when unusual patterns are detected, and document their daily medical complaints. It also summarizes their health records and reported symptoms into structured information that can support doctor consultations.",
+        },
+        {
+          heading: "How I Think",
+          body: "I approached the development through research and direct conversations with obstetricians, midwives, and pregnant women to understand the challenges they face throughout pregnancy. These insights guided an iterative development process, allowing us to continuously improve and expand the health features based on real user needs rather than assumptions.",
+        },
+        {
+          heading: "Technical Craft",
+          body: "The application was designed to gather locally user data to maximize their need and keep their health privacy in their own devices. Beside that we using AI to notify user if there any unusual pattern in their health",
+        },
+        {
+          heading: "My Impact",
+          body: "SARAS helps organize everyday health information and reported symptoms into a structured summary that pregnant women can bring to medical consultations. This gives doctors additional context about a patient's daily condition and may help them better understand her concerns when determining appropriate care.",
+        },
+        {
+          heading: "What Others Say",
+          body: "The project received positive responses from people who recognized its potential to support pregnant women. Some expressed that SARAS could be a helpful companion throughout pregnancy, particularly in keeping track of health information and preparing for consultations.",
+        },
+        {
+          heading: "How I Work With Others",
+          body: "Throughout the challenge, I worked closely with my team under continuous mentor guidance. We regularly sought feedback to evaluate our progress, validate our direction, and ensure that every decision remained aligned with our research findings. By discussing ideas and maintaining a shared understanding, we could make informed decisions and stay focused on building a solution grounded in actual user needs.",
+        },
+      ],
+    },
+    {
       title: "Career Quiz",
       description: "Quiz App to help you find your career path, just answer the quick question let us decide the path. We use Kotlin for the Android version and Firebase as a database.",
-      image:catchquiz,
+      image: catchquiz,
       buttons: [{ text: "View Project", link: "https://github.com/frctlprdx/Psikotes-Quiz-Kotlin" }],
     },
     {
@@ -79,5 +155,20 @@ export const projects = {
       ],
     },
   ],
-  
+
+};
+
+export const slugify = (title) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+// Mencari proyek berdasarkan slug; mengembalikan null jika tidak ada.
+export const findProject = (slug) => {
+  for (const [category, items] of Object.entries(projects)) {
+    const project = items.find((p) => slugify(p.title) === slug);
+    if (project) return { ...project, category };
+  }
+  return null;
 };

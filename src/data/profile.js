@@ -2,20 +2,10 @@
 export const profile = {
   name: "Ivan Putra Pratama",
   greeting: "Welcome Aboard!",
-  roles: ["Fullstack Web Developer", "Machine Learning Engineer", "iOS Developer"],
+  roles: ["iOS Developer", "Machine Learning Engineer", "Fullstack Web Developer"],
   kicker: "Beyond The Code:",
   aboutTitle: "About Me",
-  about:"Hello, I'm Ivan Putra Pratama, a Software Engineer passionate about Artificial Intelligence and iOS Development. An alumnus of Apple Developer Academy with a strong interest in building intelligent solutions and intuitive mobile applications using Swift. I continuously explore emerging technologies to create innovative and meaningful digital experiences.",
-  skillsTitle: "My Skills",
-  skillLevels: ["Beginner", "Advanced", "Expert"],
-  skills: [
-    { name: "Full Stack Development (Next.js, React.js, Laravel)", width: "83%" },
-    { name: "Machine Learning (python)", width: "70%" },
-    { name: "Mobile (iOS Development with Swift)", width: "70%" },
-    { name: "Database (MySQL)", width: "83%" },
-  ],
-  toolsTitle: "Tools",
-  tools: ["React", "Python", "Github", "Node.js", "Laravel", "Swift", "MySQL", "VSCode", "XCode", "Firebase", "Postman", "Flutter"],
+  about: "Hello, I'm Ivan Putra Pratama, a Software Engineer passionate about Artificial Intelligence and iOS Development. An alumnus of Apple Developer Academy with a strong interest in building intelligent solutions and intuitive mobile applications using Swift. I continuously explore emerging technologies to create innovative and meaningful digital experiences.",
 };
 
 export const contact = {
