@@ -1,26 +1,24 @@
-import Hero from "../components/Hero";
-import About from "../components/About";
-import PrintCV from "../components/PrintCV";
-import Footer from "../components/Footer";
-import PortfolioSection from "./PortfolioSection";
-import CertificationSection from "./CertificationSection";
+import AboutSection from "./AboutSection";
+import WorkSection from "./WorkSection";
+import ResumeSection from "./ResumeSection";
+import CertificationsSection from "./CertificationsSection";
+import ContactSection from "./ContactSection";
 
 /**
  * DAFTAR SECTION HALAMAN UTAMA — urutan di sini = urutan dari atas ke bawah.
- * Navbar, scroll, dan highlight menu aktif semuanya dibuat otomatis dari array ini.
+ * Navbar, penomoran (01, 02, ...), scroll, dan highlight menu aktif dibuat otomatis dari array ini.
  *
- * Cara menambah section baru (mis. Pengalaman Kerja / Pendidikan):
- *   1. Buat komponennya (contoh: pakai components/Timeline.jsx).
+ * Cara menambah section baru (mis. Experience / Education):
+ *   1. Buat komponennya di src/sections (boleh pakai components/Timeline.jsx).
  *   2. Import di atas, lalu tambahkan satu baris di array:
- *        { id: "experience", label: "Experience", Component: Experience },
- *   - id    : dipakai untuk URL (/#experience), harus unik.
- *   - label : teks di navbar. Isi `label: null` kalau tidak mau tampil di navbar.
+ *        { id: "experience", label: "Experience", Component: ExperienceSection },
+ *   - id    : dipakai di URL (/#experience), harus unik.
+ *   - label : teks di navbar dan di judul kecil section.
  */
 export const sections = [
-  { id: "home", label: "Home", Component: Hero },
-  { id: "about", label: "About", Component: About },
-  { id: "portfolio", label: "Portfolio", Component: PortfolioSection },
-  { id: "cv", label: "CV", Component: PrintCV },
-  { id: "certification", label: "Certification", Component: CertificationSection },
-  { id: "contact", label: "Contact", Component: Footer },
+  { id: "about", label: "About", Component: AboutSection },
+  { id: "work", label: "Selected Work", Component: WorkSection },
+  { id: "resume", label: "Resume", Component: ResumeSection },
+  { id: "certifications", label: "Certifications", Component: CertificationsSection },
+  { id: "contact", label: "Contact", Component: ContactSection },
 ];

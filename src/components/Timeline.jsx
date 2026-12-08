@@ -1,20 +1,18 @@
-// Komponen siap pakai untuk section seperti Pengalaman Kerja / Pendidikan.
+// Untuk section seperti Pengalaman Kerja / Pendidikan.
 // items: [{ title, subtitle, period, description }]
-const Timeline = ({ title, items }) => (
-  <div className="max-w-3xl mx-auto px-6 pt-24 pb-16">
-    <h1 className="text-4xl font-bold text-center mb-10">{title}</h1>
-    <ol className="relative border-l-2 border-violet-500 space-y-8 ml-3">
-      {items.map((item) => (
-        <li key={`${item.title}-${item.period}`} className="pl-6 relative text-left">
-          <span className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-violet-400" />
-          <p className="text-sm text-violet-300">{item.period}</p>
-          <h3 className="text-xl font-bold">{item.title}</h3>
-          {item.subtitle && <p className="text-gray-300">{item.subtitle}</p>}
-          {item.description && <p className="mt-2 text-sm text-gray-300">{item.description}</p>}
-        </li>
-      ))}
-    </ol>
-  </div>
+const Timeline = ({ items }) => (
+  <ol className="border-b border-line">
+    {items.map((item) => (
+      <li key={`${item.title}-${item.period}`} className="grid gap-2 border-t border-line py-6 md:grid-cols-12 md:gap-8">
+        <p className="label md:col-span-3">{item.period}</p>
+        <div className="md:col-span-9">
+          <h3 className="font-display text-3xl">{item.title}</h3>
+          {item.subtitle && <p className="mt-1 text-muted">{item.subtitle}</p>}
+          {item.description && <p className="mt-3 max-w-2xl leading-relaxed">{item.description}</p>}
+        </div>
+      </li>
+    ))}
+  </ol>
 );
 
 export default Timeline;
