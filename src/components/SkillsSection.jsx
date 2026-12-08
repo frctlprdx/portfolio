@@ -16,7 +16,7 @@ const SkillsSection = ({ triggerAnimation }) => {
   ];
 
   return (
-    <div className="w-screen flex flex-col justify-center items-center snap-center px-8">
+    <div className="w-full flex flex-col justify-center items-center snap-center px-8">
       <h2 className="text-5xl tracking-widest mb-8">My Skills</h2>
 
       {/* Label Level */}

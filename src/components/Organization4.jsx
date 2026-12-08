@@ -5,7 +5,7 @@ const Organization4 = () => {
   const [showPopup, setShowPopup] = useState(false);
 
   return (
-    <div className="w-screen max-w-6xl mx-auto bg-black text-white border-2 border-violet-500 rounded-2xl shadow-lg p-5 flex items-center gap-6 h-auto md:h-48 relative">
+    <div className="w-full max-w-6xl mx-auto bg-black text-white border-2 border-violet-500 rounded-2xl shadow-lg p-5 flex items-center gap-6 h-auto md:h-48 relative">
       <div className="flex-1">
         <h2 className="text-[15px] sm:text-xl font-bold">Committee in ITC 2025</h2>
 

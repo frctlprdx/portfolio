@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const AboutSection = () => {
   return (
     <motion.div 
-      className="w-screen flex flex-col justify-center items-center snap-center px-8"
+      className="w-full flex flex-col justify-center items-center snap-center px-8"
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -30 }} // Tambahkan exit agar smooth saat berpindah halaman

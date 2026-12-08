@@ -1,16 +1,10 @@
-import { Canvas } from "@react-three/fiber";
-import StarField from "./StarField";
 import { FaGithub, FaLinkedin, FaWhatsapp, FaEnvelope } from "react-icons/fa";
 
 const Footer = () => {
     return (
-    <section className="relative w-screen h-screen flex items-center justify-center bg-black text-white">
-        <Canvas camera={{ position: [0, 0, 5] }}>
-        <ambientLight intensity={0.5} />
-        <StarField />
-      </Canvas>
+    <div className="relative w-full h-screen flex items-center justify-center text-white">
       {/* Container teks */}
-      <div className="absolute z-10 text-center">
+      <div className="text-center">
             <h1>FIND</h1>
             <h2>&</h2>
             <h2>Connect With Me On</h2>
@@ -33,7 +27,7 @@ const Footer = () => {
     </div>
   </a>
   
-  <a href="mailto:iivanpratama16@gmail.com" target="_blank" rel="noopener noreferrer" className="group">
+  <a href="mailto:iivanpratama16@gmail.com" className="group">
     <div className="w-12 h-12 flex items-center justify-center rounded-full transition duration-300 group-hover:bg-violet-400">
       <FaEnvelope size={30} className="text-violet-400 group-hover:text-black" />
     </div>
@@ -42,7 +36,7 @@ const Footer = () => {
 
           <p className="text-sm mt-4">2026. Ivan Putra Pratama. All rights reserved.</p>
         </div>
-    </section>
+    </div>
     );
   };
   

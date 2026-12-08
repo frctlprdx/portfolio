@@ -1,7 +1,5 @@
-import { Canvas } from "@react-three/fiber";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import StarField from "./StarField";
 import AboutSection from "./AboutSection";
 import SkillsSection from "./SkillsSection";
 
@@ -25,31 +23,23 @@ const About = () => {
   };
 
   return (
-    <section className="relative w-screen min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-galaxyLight via-galaxyDark to-black text-white overflow-hidden">
-      {/* Background Bintang */}
-      <div className="absolute h-screen w-full">
-      <Canvas camera={{ position: [0, 0, 5] }} className="absolute inset-0 z-0">
-        <ambientLight intensity={0.5} />
-        <StarField />
-      </Canvas>
-      </div>
-
+    <div className="relative w-full min-h-screen flex flex-col items-center justify-center text-white overflow-hidden">
       {/* Wrapper utama */}
-      <div className="relative z-10 text-center top-1/4 w-full">
+      <div className="relative text-center w-full py-24">
         <h1 className="text-7xl tracking-widest">Beyond The Code:</h1>
 
         {/* Carousel Container */}
+        <div className="w-full overflow-hidden mt-10">
         <motion.div
-          className="w-screen flex justify-center mt-10"
+          className="w-full flex"
           drag="x"
           dragConstraints={{ left: 0, right: 0 }}
           onDragEnd={handleDragEnd}
-          style={{ display: "flex", width: `${sections.length * 100}vw` }}
         >
           {sections.map((Component, index) => (
             <motion.div
               key={index}
-              className="w-screen flex justify-center items-center"
+              className="w-full shrink-0 flex justify-center items-center"
               animate={{ x: `-${currentIndex * 100}%` }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
             >
@@ -57,6 +47,7 @@ const About = () => {
             </motion.div>
           ))}
         </motion.div>
+        </div>
 
         {/* Dots Indicator */}
         <div className="mt-16 flex justify-center space-x-2">
@@ -74,7 +65,7 @@ const About = () => {
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

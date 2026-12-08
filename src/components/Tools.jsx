@@ -1,5 +1,3 @@
-import { Canvas } from "@react-three/fiber";
-import StarField from "./StarField";
 import {
   FaReact,
   FaPython,
@@ -31,17 +29,8 @@ const tools = [
 
 const Tools = () => {
   return (
-    <section className="relative w-full min-h-screen bg-gradient-to-b from-galaxyLight via-galaxyDark to-black text-white overflow-hidden px-4 sm:px-8 pt-20 pb-20 ">
-  {/* StarField Background */}
-  <div className="absolute h-screen w-full">
-  <Canvas camera={{ position: [0, 0, 5] }} className="absolute inset-0 z-0">
-    <ambientLight intensity={0.5} />
-    <StarField />
-  </Canvas>
-  </div>
-
-  {/* Konten utama tetap relative dan di atas */}
-  <div className="relative z-10 flex flex-col items-center justify-start w-full">
+    <div className="relative w-full text-white px-4 sm:px-8 pt-20 pb-20">
+  <div className="relative flex flex-col items-center justify-start w-full">
     <h1 className="text-4xl font-bold mb-10 text-center">Tools</h1>
     
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">
@@ -56,7 +45,7 @@ const Tools = () => {
       ))}
     </div>
   </div>
-</section>
+</div>
 
   );
 };

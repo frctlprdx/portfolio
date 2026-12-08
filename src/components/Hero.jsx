@@ -1,18 +1,11 @@
 import React from "react";
 import { Typewriter } from 'react-simple-typewriter';
-import { Canvas } from "@react-three/fiber";
-import StarField from "./StarField";
-
 
 const Hero = () => {
   return (
-    <section className="relative w-screen h-screen flex items-center justify-center bg-gradient-to-b from-black via-galaxyDark to-galaxyLight text-white">
-        <Canvas camera={{ position: [0, 0, 5] }}>
-        <ambientLight intensity={0.5} />
-        <StarField />
-      </Canvas>
+    <div className="relative w-full h-screen flex items-center justify-center text-white">
       {/* Container teks */}
-      <div className="absolute z-10 text-center">
+      <div className="text-center">
         <h1 className="text-7xl tracking-widest">
             Welcome Aboard!
         </h1>
@@ -31,7 +24,7 @@ const Hero = () => {
             </span>
         </h2>
       </div>
-    </section>
+    </div>
   );
 };
 
