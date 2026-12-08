@@ -2,8 +2,10 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { projects, slugify } from "../data/projects";
+import ReadMore from "../components/ReadMore";
 
 const categories = Object.keys(projects);
+const VISIBLE = 3; // proyek yang langsung tampil per kategori; sisanya lewat Read More
 const pad = (n) => String(n).padStart(2, "0");
 
 const Project = ({ project, number, category, flip }) => {
@@ -106,15 +108,22 @@ const WorkSection = () => {
             transition={{ duration: 0.3, ease: "easeOut" }}
             className="border-b border-line"
           >
-            {projects[active].map((project, i) => (
-              <Project
-                key={project.title}
-                project={project}
-                number={pad(i + 1)}
-                category={active}
-                flip={i % 2 === 1}
-              />
+            {projects[active].slice(0, VISIBLE).map((project, i) => (
+              <Project key={project.title} project={project} number={pad(i + 1)} category={active} flip={i % 2 === 1} />
             ))}
+            {projects[active].length > VISIBLE && (
+              <ReadMore>
+                {projects[active].slice(VISIBLE).map((project, i) => (
+                  <Project
+                    key={project.title}
+                    project={project}
+                    number={pad(VISIBLE + i + 1)}
+                    category={active}
+                    flip={(VISIBLE + i) % 2 === 1}
+                  />
+                ))}
+              </ReadMore>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>

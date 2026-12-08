@@ -11,6 +11,7 @@ import catchquiz from "../assets/img/catch.png";
 import warungajib from "../assets/img/warungajib.png";
 import suar from "../assets/img/suar.jpeg";
 import saras from "../assets/img/saras.jpg"
+import booksify from "../assets/img/booksify.jpg"
 
 export const projects = {
   "Mobile App": [
@@ -55,7 +56,7 @@ export const projects = {
     {
       title: "Saras",
       description:
-        "An iOS application designed to help blind theater actors manage and revise their scripts using Apple VoiceOver.",
+        "An iOS application designed to be a pregnant's women assistant",
       image: saras,
       buttons: [],
       tech: ["Xcode", "Swift", "HealthKit", "CoreML", "WidgetKit"],
@@ -83,6 +84,40 @@ export const projects = {
         {
           heading: "How I Work With Others",
           body: "Throughout the challenge, I worked closely with my team under continuous mentor guidance. We regularly sought feedback to evaluate our progress, validate our direction, and ensure that every decision remained aligned with our research findings. By discussing ideas and maintaining a shared understanding, we could make informed decisions and stay focused on building a solution grounded in actual user needs.",
+        },
+      ],
+    },
+    {
+      title: "Booksify",
+      description:
+        "iOS app that turns reading into a cinematic experience by adapting music to the story’s mood",
+      image: booksify,
+      buttons: [],
+      tech: ["Xcode", "Swift", "MusicKit", "CoreML"],
+      details: [
+        {
+          heading: "Things I Created",
+          body: "Booksify is an app that make reading more immersive by adding background music based on the context of the story",
+        },
+        {
+          heading: "How I Think",
+          body: "I approached the development by combining what is entertainment that we usually consume everyday, which is music and reading. I tried to find an opportunity to combine them and create a better reading experience.",
+        },
+        {
+          heading: "Technical Craft",
+          body: "The app use integrated MusicKit that played music based on context of the story that classified by the CoreML",
+        },
+        {
+          heading: "My Impact",
+          body: "This app gave users a enjoyment and another realization that all people can enjoy reading in different ways and it does not have to be quiet and alone.",
+        },
+        {
+          heading: "What Others Say",
+          body: "A couple of people said that the app have a lot of potential and can be developed into another genre and another type of reading.",
+        },
+        {
+          heading: "How I Work With Others",
+          body: "Throughout the challenge, I worked by trustimg each other ideas, we try to develop some unique and unexpected ideas so we can brainstorm which one is possible with the time constrain.",
         },
       ],
     },
