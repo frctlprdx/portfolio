@@ -9,8 +9,6 @@ const VISIBLE = 3; // proyek yang langsung tampil per kategori; sisanya lewat Re
 const pad = (n) => String(n).padStart(2, "0");
 
 const Project = ({ project, number, category, flip }) => {
-  const hasDetails = Boolean(project.details?.length || project.tech?.length);
-
   return (
     <article className="grid gap-6 border-t border-line py-10 md:grid-cols-12 md:gap-8 md:py-16">
       <div
@@ -33,22 +31,11 @@ const Project = ({ project, number, category, flip }) => {
         </p>
         <h3 className="mt-4 font-display text-4xl leading-none md:text-5xl">{project.title}</h3>
         <p className="mt-5 leading-relaxed text-ink/90">{project.description}</p>
-        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm md:mt-auto md:pt-8">
-          {hasDetails && (
-            <li>
-              <Link to={`/work/${slugify(project.title)}`} className="link-line">
-                View Details →
-              </Link>
-            </li>
-          )}
-          {project.buttons.map((button) => (
-            <li key={button.text}>
-              <a href={button.link.trim()} target="_blank" rel="noopener noreferrer" className="link-line">
-                {button.text} ↗
-              </a>
-            </li>
-          ))}
-        </ul>
+        <p className="mt-6 font-mono text-sm md:mt-auto md:pt-8">
+          <Link to={`/work/${slugify(project.title)}`} className="link-line">
+            View Details →
+          </Link>
+        </p>
       </div>
     </article>
   );

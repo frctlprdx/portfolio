@@ -1,6 +1,7 @@
 // Data proyek. Untuk menambah proyek, tambahkan objek baru di kategori yang sesuai.
 // Opsional: isi `tech` (daftar teknologi) dan `details` ([{ heading, body }]) agar proyek
-// mendapat tombol "View Details" yang membuka halaman rincian sendiri (/work/<slug>).
+// mendapat bagian rincian di halaman proyeknya (/work/<slug>). Setiap proyek otomatis punya
+// halaman itu; `buttons` (GitHub, Live Site, dll.) hanya ditampilkan di sana, bukan di kartu depan.
 import anpr from "../assets/img/anpr.png";
 import jurnal from "../assets/img/jurnal.png";
 import textclass from "../assets/img/fraud.png";
@@ -199,11 +200,18 @@ export const slugify = (title) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
-// Mencari proyek berdasarkan slug; mengembalikan null jika tidak ada.
+// Mencari proyek berdasarkan slug beserta proyek sebelum/sesudahnya di kategori yang sama
+// (berputar: setelah proyek terakhir kembali ke yang pertama). Mengembalikan null jika tidak ada.
 export const findProject = (slug) => {
   for (const [category, items] of Object.entries(projects)) {
-    const project = items.find((p) => slugify(p.title) === slug);
-    if (project) return { ...project, category };
+    const index = items.findIndex((p) => slugify(p.title) === slug);
+    if (index === -1) continue;
+    const neighbour = (offset) => {
+      if (items.length < 2) return null;
+      const p = items[(index + offset + items.length) % items.length];
+      return { title: p.title, slug: slugify(p.title) };
+    };
+    return { ...items[index], category, number: index + 1, total: items.length, prev: neighbour(-1), next: neighbour(1) };
   }
   return null;
 };
